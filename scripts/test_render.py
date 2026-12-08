@@ -1,6 +1,8 @@
 """Self-check for render.py: python scripts/test_render.py"""
 import datetime as dt
+import tempfile
 import xml.dom.minidom
+from pathlib import Path
 
 import render
 
@@ -15,11 +17,18 @@ assert render.levels([0, 0]) == [0, 0]
 lv = render.levels([0, 1, 2, 3, 4, 50])
 assert lv[0] == 0 and lv[-1] == 4 and all(0 <= l <= 4 for l in lv) and lv == sorted(lv)
 
+lines = render.wrap("one two three four five six seven", 60, "i", 14)
+assert len(lines) > 1 and " ".join(lines) == "one two three four five six seven"
+assert all(render.measure(ln, "i", 14) <= 60 or " " not in ln for ln in lines)
+
 # Every card must be well-formed XML, or GitHub shows a broken image.
 today = D(2026, 12, 8)
-research = {"papers": 1, "published": 1, "accepted": 0, "under_review": 0, "citations": 0,
-            "h_index": 0, "i10_index": 0, "updated": "x", "venues": ["A & B"]}
+with tempfile.TemporaryDirectory() as tmp:
+    render.render_all(Path(tmp), render.demo_days(today), today)
+    files = list(Path(tmp).glob("*.svg"))
+    assert len(files) == 2 * (5 + 5 + 6), len(files)
+    for f in files:
+        xml.dom.minidom.parse(str(f))
 for t in render.THEMES.values():
-    for doc in (render.hero(t), render.research_card(t, research), render.github_card(t, render.demo_days(today), today)):
-        xml.dom.minidom.parseString(doc)
+    xml.dom.minidom.parseString(render.hero(t))
 print("ok")

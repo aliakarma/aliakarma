@@ -8,6 +8,254 @@
     "h_index": 9,
     "i10_index": 9,
     "updated": "Dec 2026",
-    "venues": ["AAAI", "Scientific Reports", "PLoS One", "IEEE Access", "IEEE VTC", "Frontiers in AI"]
+    "venues": [
+      "AAAI",
+      "Scientific Reports",
+      "PLoS One",
+      "IEEE Access",
+      "IEEE VTC",
+      "Frontiers in AI"
+    ]
+  },
+  "now": {
+    "role": "Research Intern",
+    "org": "AI V&V Lab · KFUPM",
+    "since": "Jun 2026 — present",
+    "work": [
+      {
+        "icon": "flame",
+        "title": "HiVA",
+        "text": "Hierarchical multi-agent RL for wildfire suppression, stress-tested under 16 distribution-shift conditions."
+      },
+      {
+        "icon": "shield",
+        "title": "VNVSpec for agents",
+        "text": "Typed governance controls for prompt security, tool authorization, memory leakage and human oversight."
+      }
+    ],
+    "milestones": [
+      {
+        "icon": "doc",
+        "date": "Dec 2026",
+        "title": "Paper at ICIEICT 2026, Athens",
+        "text": "Secure edge–cloud watchlist identification pipeline"
+      },
+      {
+        "icon": "mic",
+        "date": "Nov 2026",
+        "title": "Presented at ICISC 2026, Seoul",
+        "text": "Execution-bound authorization for delegated AI agents"
+      },
+      {
+        "icon": "mic",
+        "date": "Sep 2026",
+        "title": "Presented at IEEE VTC2026-Fall",
+        "text": "Client identity inference in federated learning"
+      },
+      {
+        "icon": "bank",
+        "date": "Jun 2026",
+        "title": "KSCDR research grant KSRG-2026-321",
+        "text": "Funded ADAPT and FedAgent-Chain"
+      },
+      {
+        "icon": "award",
+        "date": "Apr 2026",
+        "title": "Research Excellence award, ICETAS 2026",
+        "text": "For work on agentic AI governance"
+      }
+    ]
+  },
+  "publications": [
+    {
+      "id": "fedhetx",
+      "icon": "eye",
+      "venue": "AAAI 2027",
+      "status": "Accepted",
+      "title": "Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement",
+      "authors": "A. Ahmad, A. Akarma, M. Arief",
+      "why": "Shows that heterogeneity between federated explainers cannot be identified from single point attributions, and introduces FedHetX to separate signal from noise.",
+      "link": "https://github.com/ai-vnv/FedHetX",
+      "link_label": "Code"
+    },
+    {
+      "id": "vnvspec",
+      "icon": "check",
+      "venue": "IEEE/SICE SII 2027",
+      "status": "Accepted",
+      "title": "Integrating High-Level Requirements to Low-Level Tests with Machine-Readable V&V Specifications",
+      "authors": "M. Arief, N. A. Khatim, A. Akarma, A. A. A. Irfan",
+      "why": "Introduces VNVSpec, which links high-level requirements to the tests that run and produces traceable V&V evidence for AI-enabled systems.",
+      "link": "https://arxiv.org/abs/2607.17686",
+      "link_label": "Paper"
+    },
+    {
+      "id": "vtc",
+      "icon": "lock",
+      "venue": "IEEE VTC2026-Fall",
+      "status": "Published",
+      "first_author": true,
+      "title": "Privacy Leakage in Federated Learning: Gradient-Based Client Identity Inference and Defenses for Inertial Sensing in Vehicular Edge Networks",
+      "authors": "A. Akarma, T. A. Syed, M. Khan, Q. Mastoi, A. Ahmad",
+      "why": "Federated updates reveal which vehicle sent them with near-perfect accuracy; measures the privacy–utility cost of a clip-then-noise defense.",
+      "link": "https://doi.org/10.1109/VTC2026-Fall68024.2026.11758404",
+      "link_label": "Paper"
+    },
+    {
+      "id": "wildfire",
+      "icon": "flame",
+      "venue": "ICETAS 2026",
+      "status": "Accepted",
+      "first_author": true,
+      "award": "Research Excellence",
+      "title": "Governance-Constrained Agentic AI: Blockchain-Enforced Human Oversight for Safety-Critical Wildfire Monitoring",
+      "authors": "A. Akarma, T. A. Syed, S. Jan, H. Muneer, A. K. Jilani",
+      "why": "Enforces mandatory human authorization as a blockchain state-transition invariant for UAV wildfire monitoring, with formal assurances.",
+      "link": "https://arxiv.org/abs/2604.04265",
+      "link_label": "Paper"
+    },
+    {
+      "id": "eagf",
+      "icon": "bank",
+      "venue": "Scientific Reports",
+      "status": "Published",
+      "title": "EAGF: A Four-Pillar Ethical AI Governance Framework for Trustworthy Cybersecurity in 5G Renewable Energy IoT Systems",
+      "authors": "S. Jan, A. Akarma, T. A. Syed, M. A. Muhammad, S. Kamal",
+      "why": "Maps the EU AI Act's four pillars to computable engineering metrics and governs fairness, privacy, transparency and accountability in one lifecycle.",
+      "link": "https://doi.org/10.1038/s41598-026-63383-5",
+      "link_label": "Paper"
+    }
+  ],
+  "projects": [
+    {
+      "id": "vnvspec",
+      "icon": "check",
+      "tag": "AI V&V",
+      "name": "VNVSpec",
+      "venue": "IEEE/SICE SII 2027",
+      "text": "Typed, executable V&V specifications that link requirements to tests, with catalogs for ISO/PAS 8800, UL 4600 and the EU AI Act.",
+      "metric": "449 tests",
+      "caption": "36 requirements, self-verified in CI",
+      "link": "https://github.com/ai-vnv/vnvspec"
+    },
+    {
+      "id": "secure-agent-runtime",
+      "icon": "lock",
+      "tag": "Secure AI",
+      "name": "Secure Agent Runtime",
+      "venue": "NLP Journal",
+      "text": "Orchestration-level prompt-injection defense for LangGraph multi-agent systems, with a fine-tuned detector and write-tool revocation.",
+      "metric": "−89%",
+      "caption": "attack success, 27% to 3% (Llama-3.1-8B)",
+      "link": "https://github.com/aliakarma/secure-agent-runtime"
+    },
+    {
+      "id": "sas-shield",
+      "icon": "shield",
+      "tag": "Safe autonomy",
+      "name": "SAS-Shield",
+      "venue": "Replication package",
+      "text": "Five-layer runtime-assurance stack around a tool-using planning agent that operates an IEEE 14-bus power-grid digital twin.",
+      "metric": "5 layers",
+      "caption": "barrier overlap and fallback analysis",
+      "link": "https://github.com/aliakarma/SAS-Shield"
+    },
+    {
+      "id": "civicworkos",
+      "icon": "users",
+      "tag": "Human oversight",
+      "name": "CivicWorkOS",
+      "venue": "Frontiers in Neurorobotics",
+      "text": "Allocates municipal work among people, AI agents and robots while keeping human skills current for safe fallback.",
+      "metric": "84% vs 42%",
+      "caption": "practitioners kept current",
+      "link": "https://github.com/aliakarma/CivicWorkOS"
+    },
+    {
+      "id": "agentic-dt",
+      "icon": "city",
+      "tag": "Accountable autonomy",
+      "name": "Agentic Digital Twin",
+      "venue": "PLoS One",
+      "text": "Agentic digital twins for smart-city civil infrastructure, with blockchain-anchored audit trails and Kalman-filtered state estimates.",
+      "metric": "12× faster",
+      "caption": "detection across 18,000 simulated incidents",
+      "link": "https://github.com/aliakarma/agentic-dt-study"
+    },
+    {
+      "id": "fedagent-chain",
+      "icon": "network",
+      "tag": "Federated learning",
+      "name": "FedAgent-Chain",
+      "venue": "MDPI Smart Cities",
+      "text": "Federated learning with differential privacy, blockchain audit and human-in-the-loop agents for disability-inclusive hiring.",
+      "metric": "−40%",
+      "caption": "work-mode disparity vs. local-only",
+      "link": "https://github.com/aliakarma/fedagent-chain"
+    }
+  ],
+  "toolkit": [
+    {
+      "icon": "network",
+      "group": "AI & ML",
+      "items": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "scikit-learn",
+        "NumPy",
+        "SHAP / XAI"
+      ]
+    },
+    {
+      "icon": "bolt",
+      "group": "Agentic AI & LLMs",
+      "items": [
+        "LangChain",
+        "LangGraph",
+        "Model Context Protocol",
+        "Prompt-injection defense",
+        "Adversarial robustness"
+      ]
+    },
+    {
+      "icon": "chart",
+      "group": "Reinforcement learning",
+      "items": [
+        "MAPPO",
+        "CTDE",
+        "C-Dec-POMDP",
+        "Lagrangian constrained RL",
+        "PPO"
+      ]
+    },
+    {
+      "icon": "shield",
+      "group": "Trustworthy AI & V&V",
+      "items": [
+        "VNVSpec",
+        "Safety evaluation",
+        "Human oversight",
+        "Federated-learning privacy",
+        "Blockchain auditability"
+      ]
+    },
+    {
+      "icon": "code",
+      "group": "Research engineering",
+      "items": [
+        "Python",
+        "Git",
+        "Linux",
+        "Docker",
+        "pytest",
+        "LaTeX",
+        "Zenodo"
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Open to collaboration",
+    "text": "Research collaborations and graduate opportunities in agentic AI, AI verification and validation, and secure, trustworthy AI.",
+    "email": "443059463@stu.iu.edu.sa"
   }
 }

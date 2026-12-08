@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-  <img src="assets/hero-light.svg" alt="Ali Akarma — AI researcher working on agentic AI that can be checked, secured, and held to account" width="100%" />
+  <img src="assets/hero-light.svg" alt="Ali Akarma: AI researcher. Verifying agentic AI systems. Securing autonomous AI pipelines. Building accountable multi-agent systems. Testing AI against its requirements." width="100%" />
 </picture>
 
 <p align="center">
@@ -11,93 +11,79 @@
   <a href="https://aliakarma.codes/Ali_Akarma_CV.pdf"><img src="https://img.shields.io/badge/CV-1A1A2E?style=for-the-badge&logo=readthedocs&logoColor=F4C040" alt="CV (PDF)" /></a>
 </p>
 
-I build and test agentic AI systems that can be checked, secured, and held to account. My work covers machine-readable verification and validation (V&V) specifications, governance controls for multi-agent systems, and attacks on, and defenses for, the machine learning that autonomous systems depend on. I am a final-year Information Technology student at the **Islamic University of Madinah** and a research intern at the **AI V&V Lab, KFUPM**.
+Agentic AI systems now plan, call tools, and act on real infrastructure with little human review. My research asks what evidence we should require before trusting such a system, and how to keep that trust once it is deployed. I work on this from three directions: **verification and validation** (turning requirements into machine-checkable specifications linked to the tests that run), **secure AI** (measuring how agentic and federated systems leak data or can be manipulated), and **accountable autonomy** (human-authorization gates and tamper-evident audit trails built into the agent's control loop).
+
+I am a final-year B.S. Information Technology student at the **Islamic University of Madinah** on a merit scholarship, and a research intern at the **AI V&V Lab, KFUPM**.
 
 ## `01` / Now
 
-- **Research intern, AI V&V Lab, KFUPM** (since Jun 2026). I'm developing HiVA, a hierarchical multi-agent RL system for wildfire suppression that I'm testing under 16 distribution-shift conditions. I'm also extending [VNVSpec](https://github.com/ai-vnv/vnvspec) with typed governance controls for agentic systems.
-- **Dec 2026:** ICIEICT 2026 (Athens), on secure edge–cloud watchlist identification for road surveillance · [arXiv:2612.00106](https://arxiv.org/abs/2612.00106)
-- **Nov 2026:** presented *Execution-Bound Authorization for Delegated AI Agents* at ICISC 2026 (Seoul) · [arXiv:2612.00103](https://arxiv.org/abs/2612.00103)
-- **Funded:** King Salman Center for Disability Research, grant KSRG-2026-321 (ADAPT and FedAgent-Chain).
+<a href="https://aliakarma.codes/news"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/now-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/now-light.svg" alt="Now: research intern at the AI V&V Lab, KFUPM, since June 2026, working on HiVA and agentic VNVSpec. Recent: ICIEICT 2026 paper, ICISC 2026 and IEEE VTC2026-Fall presentations, KSCDR grant KSRG-2026-321, ICETAS 2026 Research Excellence award." width="100%" />
+</picture></a>
 
 ## `02` / Research at a glance
 
-<picture>
+<a href="https://scholar.google.com/citations?user=kQZZJtYAAAAJ&hl=en"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/research-dark.svg" />
   <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/research-light.svg" alt="27 peer-reviewed papers (17 published, 10 accepted), 5 under review, 168 citations, h-index 9" width="100%" />
-</picture>
+</picture></a>
 
 ## `03` / Selected publications
 
-**[Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement](https://github.com/ai-vnv/FedHetX)**<br>
-<sub>`AAAI 2027` · Shows that heterogeneity between federated explainers cannot be identified from single point attributions, and introduces FedHetX to separate signal from noise · [code](https://github.com/ai-vnv/FedHetX)</sub>
+<a href="https://github.com/ai-vnv/FedHetX"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-fedhetx-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-fedhetx-light.svg" alt="AAAI 2027: Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement" width="100%" />
+</picture></a>
+<a href="https://arxiv.org/abs/2607.17686"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-vnvspec-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-vnvspec-light.svg" alt="IEEE/SICE SII 2027: Integrating High-Level Requirements to Low-Level Tests with Machine-Readable V&V Specifications" width="100%" />
+</picture></a>
+<a href="https://doi.org/10.1109/VTC2026-Fall68024.2026.11758404"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-vtc-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-vtc-light.svg" alt="IEEE VTC2026-Fall: Privacy Leakage in Federated Learning: Gradient-Based Client Identity Inference and Defenses for Inertial Sensing in Vehicular Edge Networks" width="100%" />
+</picture></a>
+<a href="https://arxiv.org/abs/2604.04265"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-wildfire-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-wildfire-light.svg" alt="ICETAS 2026, Research Excellence award: Governance-Constrained Agentic AI: Blockchain-Enforced Human Oversight for Safety-Critical Wildfire Monitoring" width="100%" />
+</picture></a>
+<a href="https://doi.org/10.1038/s41598-026-63383-5"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-eagf-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/pub-eagf-light.svg" alt="Scientific Reports: EAGF: A Four-Pillar Ethical AI Governance Framework for Trustworthy Cybersecurity in 5G Renewable Energy IoT Systems" width="100%" />
+</picture></a>
 
-**[Integrating High-Level Requirements to Low-Level Tests with Machine-Readable V&V Specifications](https://arxiv.org/abs/2607.17686)**<br>
-<sub>`IEEE/SICE SII 2027` · Introduces VNVSpec, which links high-level requirements to the tests that run and produces traceable V&V evidence · [code](https://github.com/ai-vnv/vnvspec)</sub>
-
-**[Privacy Leakage in Federated Learning: Gradient-Based Client Identity Inference and Defenses for Inertial Sensing in Vehicular Edge Networks](https://doi.org/10.1109/VTC2026-Fall68024.2026.11758404)**<br>
-<sub>`IEEE VTC2026-Fall` · Federated updates reveal which vehicle sent them with near-perfect accuracy; measures the privacy–utility cost of a clip-then-noise defense · [code](https://github.com/aliakarma/PPFL-Sensors)</sub>
-
-**[Governance-Constrained Agentic AI: Blockchain-Enforced Human Oversight for Safety-Critical Wildfire Monitoring](https://arxiv.org/abs/2604.04265)**<br>
-<sub>`ICETAS 2026` · Research Excellence award · Enforces mandatory human authorization as a blockchain state-transition invariant for UAV wildfire monitoring · [code](https://github.com/aliakarma/wildfire-governance-agentic-ai)</sub>
-
-**[EAGF: A Four-Pillar Ethical AI Governance Framework for Trustworthy Cybersecurity in 5G Renewable Energy IoT Systems](https://doi.org/10.1038/s41598-026-63383-5)**<br>
-<sub>`Scientific Reports` · Maps the EU AI Act's four pillars to computable engineering metrics across one lifecycle · [code](https://github.com/aliakarma/eagf)</sub>
-
-<sub>Full list with BibTeX: **[aliakarma.codes/research](https://aliakarma.codes/research)** · [Google Scholar](https://scholar.google.com/citations?user=kQZZJtYAAAAJ&hl=en)</sub>
+<p align="center"><sub>Full list with abstracts and BibTeX at <a href="https://aliakarma.codes/research"><b>aliakarma.codes/research</b></a></sub></p>
 
 ## `04` / Featured systems
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/ai-vnv/vnvspec"><b>VNVSpec</b></a> <sub><code>AI V&amp;V</code></sub><br>
-      <sub>Typed, executable V&amp;V specifications with requirement-quality checks and catalogs for ISO/PAS 8800, UL 4600 and the EU AI Act. It verifies itself in CI against 36 requirements and 449 tests. I'm a contributor.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/aliakarma/secure-agent-runtime"><b>Secure Agent Runtime</b></a> <sub><code>Secure AI</code></sub><br>
-      <sub>A prompt-injection defense for LangGraph multi-agent systems that works at the orchestration level. It cut attack success from 27.0% to 3.0% on Llama-3.1-8B and from 14.0% to 2.0% on GPT-4o-mini, adding 0.29 s of latency.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/aliakarma/SAS-Shield"><b>SAS-Shield</b></a> <sub><code>Safe autonomy</code></sub><br>
-      <sub>A five-layer runtime-assurance stack around a tool-using planning agent that operates an IEEE 14-bus power-system digital twin. It measures how often the safety barriers miss together and how much the system depends on its fallback.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/aliakarma/CivicWorkOS"><b>CivicWorkOS</b></a> <sub><code>Human oversight</code></sub><br>
-      <sub>Allocates municipal tasks among people, AI agents and robots while keeping human skills current. It kept 84% of certified practitioners current, against 42% under efficiency-only allocation.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/aliakarma/agentic-dt-study"><b>Agentic Digital Twin</b></a> <sub><code>Accountable autonomy</code></sub><br>
-      <sub>Agentic digital twins for smart-city civil infrastructure, with blockchain-anchored audit trails. Across 18,000 simulated incidents, mean detection latency fell from 39,374 s to 3,197 s. (PLoS One)</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/aliakarma/fedagent-chain"><b>FedAgent-Chain</b></a> <sub><code>Federated learning</code></sub><br>
-      <sub>Combines federated learning, differential privacy and blockchain audit for disability-inclusive hiring. It reached 0.72 mean F1, close to centralized training, and cut disparity by 32.3% (disability category) and 40.3% (work mode). (MDPI Smart Cities)</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+<a href="https://github.com/ai-vnv/vnvspec"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-vnvspec-dark.svg" /><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-vnvspec-light.svg" alt="VNVSpec: typed, executable V&V specifications" width="49%" /></picture></a>
+<a href="https://github.com/aliakarma/secure-agent-runtime"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-secure-agent-runtime-dark.svg" /><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-secure-agent-runtime-light.svg" alt="Secure Agent Runtime: orchestration-level prompt-injection defense" width="49%" /></picture></a>
+<a href="https://github.com/aliakarma/SAS-Shield"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-sas-shield-dark.svg" /><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-sas-shield-light.svg" alt="SAS-Shield: composed runtime-assurance stack" width="49%" /></picture></a>
+<a href="https://github.com/aliakarma/CivicWorkOS"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-civicworkos-dark.svg" /><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-civicworkos-light.svg" alt="CivicWorkOS: capability-preserving task allocation" width="49%" /></picture></a>
+<a href="https://github.com/aliakarma/agentic-dt-study"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-agentic-dt-dark.svg" /><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-agentic-dt-light.svg" alt="Agentic Digital Twin for smart-city infrastructure" width="49%" /></picture></a>
+<a href="https://github.com/aliakarma/fedagent-chain"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-fedagent-chain-dark.svg" /><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/project-fedagent-chain-light.svg" alt="FedAgent-Chain: federated, auditable agentic AI" width="49%" /></picture></a>
+</p>
 
-## `05` / On GitHub
+## `05` / Toolkit
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/toolkit-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/toolkit-light.svg" alt="Toolkit: PyTorch, Hugging Face Transformers, LangChain, LangGraph, MCP, MAPPO, constrained RL, VNVSpec, Python, Docker, pytest, LaTeX" width="100%" />
+</picture>
+
+## `06` / On GitHub
+
+<a href="https://github.com/aliakarma?tab=repositories"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/github-dark.svg" />
   <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/github-light.svg" alt="GitHub contribution summary and the last six months of daily contributions" width="100%" />
-</picture>
+</picture></a>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/snake-light.svg" alt="Animated snake eating the contribution graph" width="100%" />
-</picture>
+<br>
 
----
-
-<p align="center">
-  Open to research collaborations and graduate opportunities in agentic AI, AI verification and validation, and secure, trustworthy AI.<br>
-  <a href="mailto:443059463@stu.iu.edu.sa">443059463@stu.iu.edu.sa</a>
-</p>
+<a href="mailto:443059463@stu.iu.edu.sa"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aliakarma/aliakarma/output/contact-dark.svg" />
+  <img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/contact-light.svg" alt="Open to collaboration. Email 443059463@stu.iu.edu.sa" width="100%" />
+</picture></a>
 
 <p align="center"><sub><b>VERIFY · SECURE · GOVERN</b></sub></p>
