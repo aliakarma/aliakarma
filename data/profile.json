@@ -35,34 +35,34 @@
     ],
     "milestones": [
       {
-        "icon": "doc",
-        "date": "Dec 2026",
-        "title": "Paper at ICIEICT 2026, Athens",
-        "text": "Secure edge–cloud watchlist identification pipeline"
+        "icon": "award",
+        "date": "December 1, 2026",
+        "title": "Paper accepted: Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement",
+        "text": "AAAI 2027"
       },
       {
         "icon": "mic",
-        "date": "Nov 2026",
-        "title": "Presented at ICISC 2026, Seoul",
-        "text": "Execution-bound authorization for delegated AI agents"
+        "date": "November 20, 2026",
+        "title": "Presented Execution-Bound Authorization for Delegated AI Agents (EBDP) online at the 29th ICISC 2026 conference in Seoul, South Korea",
+        "text": "ICISC 2026 · South Korea"
       },
       {
         "icon": "mic",
-        "date": "Sep 2026",
-        "title": "Presented at IEEE VTC2026-Fall",
-        "text": "Client identity inference in federated learning"
+        "date": "September 6, 2026",
+        "title": "Presented work on gradient-based client identity inference in federated learning at IEEE VTC2026-Fall",
+        "text": "IEEE VTC2026-Fall"
       },
       {
         "icon": "bank",
-        "date": "Jun 2026",
+        "date": "June 2026",
         "title": "KSCDR research grant KSRG-2026-321",
         "text": "Funded ADAPT and FedAgent-Chain"
       },
       {
-        "icon": "award",
-        "date": "Apr 2026",
-        "title": "Research Excellence award, ICETAS 2026",
-        "text": "For work on agentic AI governance"
+        "icon": "briefcase",
+        "date": "June 1, 2026",
+        "title": "Joined AI V&V Lab, KFUPM",
+        "text": "Research Intern"
       }
     ]
   },
@@ -77,6 +77,18 @@
       "why": "Shows that heterogeneity between federated explainers cannot be identified from single point attributions, and introduces FedHetX to separate signal from noise.",
       "link": "https://github.com/ai-vnv/FedHetX",
       "link_label": "Code"
+    },
+    {
+      "id": "ebdp",
+      "icon": "key",
+      "venue": "ICISC 2026",
+      "status": "Accepted",
+      "first_author": true,
+      "title": "Execution-Bound Authorization for Delegated AI Agents",
+      "authors": "A. Akarma, G. Ali, T. A. Syed, S. Jan, M. Arief",
+      "why": "Binds each single-use permit to the SHA-256 digest of one exact tool call, so a prompt-injected agent holding valid credentials cannot swap the recipient, resource or amount.",
+      "link": "https://arxiv.org/abs/2612.00103",
+      "link_label": "Paper"
     },
     {
       "id": "vnvspec",

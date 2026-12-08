@@ -69,6 +69,12 @@ ICONS = {  # 24x24 stroke icons
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     "bolt": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     "code": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    "key": '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+    "scholar": '<path d="M2 9.5L12 4l10 5.5L12 15z"/><path d="M6 12v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3V12M22 9.5V15"/>',
+    "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.3v.1M12 17v-6.5M12 13.6c0-1.9 1.2-3.1 2.6-3.1 1.5 0 2.4 1 2.4 2.7V17"/>',
+    "orcid": '<circle cx="12" cy="12" r="9.5"/><path d="M8.3 10.6v5.9M8.3 7.7v.1M11.6 7.9v8.6h2a4.3 4.3 0 0 0 0-8.6z"/>',
+    "cv": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/>',
 }
 
 
@@ -235,18 +241,27 @@ def now_card(t, n):
              + f'<circle cx="52" cy="156" r="3.5" fill="{t["accent"]}" class="pulse"/>'
              + text(64, 160, n["since"].upper(), "m", 10.5, t["faint"], 500, spacing=1.2)
              + f'<line x1="48" y1="178" x2="424" y2="178" stroke="{t["line"]}"/>' + work)
-    # Right: timeline.
-    ms = n["milestones"]
-    step, y0, lx = 62, 62, 496
-    body += f'<line x1="{lx}" y1="{y0 + 16}" x2="{lx}" y2="{y0 + (len(ms) - 1) * step + 16}" stroke="{t["line"]}" stroke-width="2"/>'
-    for i, m in enumerate(ms):
-        y = y0 + i * step
-        body += (f'<circle cx="{lx}" cy="{y + 16}" r="15" fill="{t["card"]}" stroke="{t["accent"]}" stroke-opacity="0.55"/>'
-                 + icon(m["icon"], lx - 8, y + 8, 16, t["gold"])
-                 + text(524, y + 10, m["date"].upper(), "m", 10, t["gold"], 700, spacing=1.4)
-                 + text(524, y + 29, m["title"], "i", 14.5, t["ink"], 600)
-                 + text(524, y + 47, m["text"], "i", 12.5, t["muted"]))
-    h = max(panel_bottom, y0 + (len(ms) - 1) * step + 52) + 24
+    # Right: timeline; milestone titles wrap, so each row is as tall as its text.
+    ms, y, lx, tl = n["milestones"], 62, 496, ""
+    centres = []
+    for m in ms:
+        centres.append(y + 16)
+        tl += (f'<circle cx="{lx}" cy="{y + 16}" r="15" fill="{t["card"]}" stroke="{t["accent"]}" stroke-opacity="0.55"/>'
+               + icon(m["icon"], lx - 8, y + 8, 16, t["gold"])
+               + text(524, y + 10, m["date"].upper(), "m", 10, t["gold"], 700, spacing=1.4))
+        ty = y + 29
+        for ln in wrap(m["title"], W - 28 - 524, "i", 14, 600):
+            tl += text(524, ty, ln, "i", 14, t["ink"], 600)
+            ty += 19
+        if m.get("text"):
+            tl += text(524, ty - 1, m["text"], "i", 12.5, t["muted"])
+            ty += 18
+        y = ty + 12
+    body += f'<line x1="{lx}" y1="{centres[0]}" x2="{lx}" y2="{centres[-1]}" stroke="{t["line"]}" stroke-width="2"/>' + tl
+    h = max(panel_bottom, y - 12) + 24
+    # Stretch the role panel to the timeline's height.
+    body = body.replace(f'height="{panel_bottom - 56}" rx="14"', f'height="{h - 24 - 56}" rx="14"', 1)
+    body = body.replace(f'height="{panel_bottom - 88}" rx="1.5"', f'height="{h - 24 - 88}" rx="1.5"', 1)
     css = ".pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}"
     title = (f"Now: {n['role']}, {n['org']} ({n['since']}). " + " ".join(f"{w['title']}: {w['text']}" for w in n["work"])
              + " Recent: " + "; ".join(f"{m['date']}, {m['title']}" for m in ms) + ".")
@@ -254,34 +269,76 @@ def now_card(t, n):
 
 
 # ---------------------------------------------------------------- publications
-def pub_card(t, p):
-    x0, right = 104, 872
-    body = icon_box(t, 28, 28, 56, p["icon"])
-    x, y = x0, 30
-    pills = [(p["venue"], "solid", None), (p["status"], "muted", None)]
-    if p.get("first_author"):
-        pills.append(("First author", "outline", None))
-    if p.get("award"):
-        pills.append((f"{p['award']} award", "outline", "award"))
-    for lbl, style, ico in pills:
-        el, w = pill(t, x, y, lbl, style, ico)
+PUB_W, ME = 440, "A. Akarma"
+
+
+def author_lines(s, width):
+    """Wrap an author list between names, never inside one."""
+    lines, cur = [], ""
+    for name in s.split(", "):
+        cand = f"{cur}, {name}" if cur else name
+        if cur and measure(cand + ",", "i", 12.5) > width:
+            lines.append(cur + ",")
+            cur = name
+        else:
+            cur = cand
+    return lines + [cur]
+
+
+def pub_layout(t, p):
+    """Card body above the footer, and the y where it ends."""
+    tw, x = PUB_W - 48, 80
+    body = icon_box(t, 24, 24, 44, p["icon"])
+    for lbl, style in ((p["venue"], "solid"), (p["status"], "muted")):
+        el, w = pill(t, x, 35, lbl, style)
         body += el
         x += w + 8
-    body += (text(right - 22, y + 15, p["link_label"].upper(), "m", 10.5, t["gold"], 700, "end", 1.4)
-             + icon("arrow", right - 17, y + 3, 16, t["gold"], 2))
-    y = 92
-    for ln in wrap(p["title"], right - x0, "d", 24, 600):
-        body += text(x0, y, ln, "d", 24, t["ink"], 600)
-        y += 28
-    me = "A. Akarma"
-    parts = [escape(s) for s in p["authors"].split(me)]
-    authors = f'<tspan font-weight="700" fill="{t["ink"]}">{me}</tspan>'.join(parts)
-    body += text(x0, y + 2, authors, "i", 12.5, t["faint"], 400, raw=True)
-    y += 28
-    for ln in wrap(p["why"], right - x0, "i", 14):
-        body += text(x0, y, ln, "i", 14, t["muted"])
-        y += 20
-    return svg(W, y + 12, t, body, f"{p['title']}. {p['authors']}. {p['venue']}. {p['why']}")
+    y = 104
+    for ln in wrap(p["title"], tw, "d", 22, 600):
+        body += text(24, y, ln, "d", 22, t["ink"], 600)
+        y += 26
+    for ln in author_lines(p["authors"], tw):
+        ln = escape(ln).replace(ME, f'<tspan font-weight="700" fill="{t["gold"]}">{ME}</tspan>')
+        body += text(24, y + 2, ln, "i", 12.5, t["faint"], raw=True)
+        y += 18
+    y += 10
+    for ln in wrap(p["why"], tw, "i", 13.5):
+        body += text(24, y, ln, "i", 13.5, t["muted"])
+        y += 19
+    return body, y
+
+
+def pub_card(t, p, h):
+    """h is shared by every paper so cards in the two-column grid line up."""
+    body, _ = pub_layout(t, p)
+    fy = h - 52
+    body += f'<line x1="24" y1="{fy}" x2="{PUB_W - 24}" y2="{fy}" stroke="{t["line"]}"/>'
+    x = 24
+    flags = ([("First author", "outline", None)] if p.get("first_author") else []) + \
+            ([(p["award"], "outline", "award")] if p.get("award") else [])
+    for lbl, style, ico in flags:
+        el, w = pill(t, x, fy + 15, lbl, style, ico)
+        body += el
+        x += w + 8
+    body += (text(PUB_W - 46, fy + 30, p["link_label"].upper(), "m", 10.5, t["gold"], 700, "end", 1.4)
+             + icon("arrow", PUB_W - 41, fy + 18, 16, t["gold"], 2))
+    return svg(PUB_W, h, t, body, f"{p['title']}. {p['authors']}. {p['venue']}, {p['status']}. {p['why']}")
+
+
+# ---------------------------------------------------------------- link buttons
+BUTTONS = [("website", "globe", "aliakarma.codes"), ("scholar", "scholar", "Google Scholar"),
+           ("linkedin", "linkedin", "LinkedIn"), ("orcid", "orcid", "ORCID"), ("cv", "cv", "CV")]
+
+
+def button(t, ico, label):
+    lbl = label.upper()
+    w = round(measure(lbl, "m", 11.5, 700, 1.4) + 66)
+    body = (f'<rect x="4" y="4" width="{w - 8}" height="36" rx="18" fill="{t["tile"]}" stroke="{t["accent"]}" stroke-opacity="0.55"/>'
+            + icon(ico, 18, 12, 20, t["gold"], 1.8)
+            + text(46, 26.5, lbl, "m", 11.5, t["ink"], 700, spacing=1.4))
+    doc = svg(w, 44, t, body, label)
+    # A bare button: no card frame behind it.
+    return re.sub(r'<rect x="0.5" y="0.5"[^>]*/>', "", doc, count=1)
 
 
 # ---------------------------------------------------------------- featured systems
@@ -534,7 +591,8 @@ def render_all(out, days, today):
         cards = {"research": research_card(t, data["research"]), "now": now_card(t, data["now"]),
                  "github": github_card(t, days, today), "contact": contact_card(t, data["contact"]),
                  "toolkit": toolkit_card(t, data["toolkit"])}
-        cards.update({f"pub-{p['id']}": pub_card(t, p) for p in data["publications"]})
+        pub_h = max(pub_layout(t, p)[1] for p in data["publications"]) + 66
+        cards.update({f"pub-{p['id']}": pub_card(t, p, pub_h) for p in data["publications"]})
         cards.update({f"project-{p['id']}": project_card(t, p) for p in data["projects"]})
         for key, doc in cards.items():
             (out / f"{key}-{name}.svg").write_text(doc, encoding="utf-8")
@@ -548,6 +606,8 @@ def main(argv):
     if "--hero" in argv:
         for name, t in THEMES.items():
             (out / f"hero-{name}.svg").write_text(hero(t), encoding="utf-8")
+            for key, ico, lbl in BUTTONS:
+                (out / f"btn-{key}-{name}.svg").write_text(button(t, ico, lbl), encoding="utf-8")
         return
     today = dt.date.today()
     if "--demo" in argv:

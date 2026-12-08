@@ -2,7 +2,8 @@ name: Render profile cards
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    # Every 6 hours, so the contribution calendar and snake are never more than a few hours old.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -27,6 +28,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_LOGIN: ${{ github.repository_owner }}
           PYTHONPATH: scripts
+
+      - name: Draw the contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#966800&color_dots=#ECE5D6,#F9D77E,#F4C040,#E8A900,#B07D00
+            dist/snake-dark.svg?color_snake=#F4C040&color_dots=#1A1A2E,#4A3806,#8A6500,#C98A00,#F4C040
 
       - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@v4
