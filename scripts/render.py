@@ -214,7 +214,7 @@ def research_card(t, r):
                 (r["h_index"], "h-index", f"i10-index {r['i10_index']}", "chart"),
             ])
             + text(40, 214, "SELECTED VENUES", "m", 10, t["gold"], 700, spacing=1.5)
-            + text(170, 214, venues, "m", 10, t["muted"], 400, spacing=0.6))
+            + text(170, 214, venues, "m", 10, t["muted"], 400, spacing=0.3))
     title = (f"Research at a glance: {r['papers']} peer-reviewed papers ({r['published']} published, "
              f"{r['accepted']} accepted), {r['under_review']} under review, {r['citations']} citations, "
              f"h-index {r['h_index']}.")

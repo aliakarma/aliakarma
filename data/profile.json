@@ -13,8 +13,8 @@
       "Scientific Reports",
       "PLoS One",
       "IEEE Access",
-      "IEEE VTC",
-      "Frontiers in AI"
+      "Frontiers in AI",
+      "Frontiers in Neurorobotics"
     ]
   },
   "now": {
@@ -22,6 +22,11 @@
     "org": "AI V&V Lab · KFUPM",
     "since": "Jun 2026 — present",
     "work": [
+      {
+        "icon": "eye",
+        "title": "FedHetX",
+        "text": "Separating real client disagreement from noise in federated explanations (AAAI 2027)."
+      },
       {
         "icon": "flame",
         "title": "HiVA",

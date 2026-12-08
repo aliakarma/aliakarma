@@ -15,7 +15,7 @@ I am a final-year B.S. Information Technology student at the **Islamic Universit
 ## `01` / Now
 
 <p align="center">
-<a href="https://aliakarma.codes/news"><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/now.svg" alt="Now: Research Intern, AI V&V Lab · KFUPM, since June 2026, working on HiVA and VNVSpec for agents. Recent: December 1, 2026: Paper accepted: Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement; November 20, 2026: Presented Execution-Bound Authorization for Delegated AI Agents (EBDP) online at the 29th ICISC 2026 conference in Seoul, South Korea; September 6, 2026: Presented work on gradient-based client identity inference in federated learning at IEEE VTC2026-Fall; June 2026: KSCDR research grant KSRG-2026-321; June 1, 2026: Joined AI V&V Lab, KFUPM" width="100%" /></a>
+<a href="https://aliakarma.codes/news"><img src="https://raw.githubusercontent.com/aliakarma/aliakarma/output/now.svg" alt="Now: Research Intern, AI V&V Lab · KFUPM, since June 2026, working on FedHetX, HiVA and VNVSpec for agents. Recent: December 1, 2026: Paper accepted: Federated Explanations Are a Meta-Analysis: Separating Signal from Noise in Client Disagreement; November 20, 2026: Presented Execution-Bound Authorization for Delegated AI Agents (EBDP) online at the 29th ICISC 2026 conference in Seoul, South Korea; September 6, 2026: Presented work on gradient-based client identity inference in federated learning at IEEE VTC2026-Fall; June 2026: KSCDR research grant KSRG-2026-321; June 1, 2026: Joined AI V&V Lab, KFUPM" width="100%" /></a>
 </p>
 
 ## `02` / Research at a glance
