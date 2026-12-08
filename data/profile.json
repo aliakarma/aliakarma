@@ -1,0 +1,13 @@
+{
+  "research": {
+    "papers": 27,
+    "published": 17,
+    "accepted": 10,
+    "under_review": 5,
+    "citations": 168,
+    "h_index": 9,
+    "i10_index": 9,
+    "updated": "Dec 2026",
+    "venues": ["AAAI", "Scientific Reports", "PLoS One", "IEEE Access", "IEEE VTC", "Frontiers in AI"]
+  }
+}
