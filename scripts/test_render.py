@@ -26,13 +26,16 @@ today = D(2026, 12, 8)
 with tempfile.TemporaryDirectory() as tmp:
     render.render_all(Path(tmp), render.demo_days(today), today)
     files = list(Path(tmp).glob("*.svg"))
-    assert len(files) == 2 * (5 + 6 + 6), len(files)
+    assert len(files) == 3 * (5 + 6 + 6), len(files)  # light, dark, and both in one
     for f in files:
         xml.dom.minidom.parse(str(f))
 for t in render.THEMES.values():
     xml.dom.minidom.parseString(render.hero(t))
     for _, ico, lbl in render.BUTTONS:
         xml.dom.minidom.parseString(render.button(t, ico, lbl))
+both = render.themed(render.button(render.THEMES["light"], "cv", "CV"), render.button(render.THEMES["dark"], "cv", "CV"))
+xml.dom.minidom.parseString(both)
+assert both.count("<style>") == 1 and 'class="th-l"' in both and 'class="th-d"' in both
 
 # Author lists break between names, so the gold highlight never splits.
 al = render.author_lines("A. Ahmad, A. Akarma, M. Arief, T. A. Syed, S. Jan, Q. Mastoi", 120)

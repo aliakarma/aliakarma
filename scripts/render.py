@@ -584,18 +584,37 @@ def hero(t):
                + " AI V&V, Secure AI, Accountable Autonomy.", HERO_CSS, defs)
 
 
+# ---------------------------------------------------------------- one file, both themes
+def themed(light, dark):
+    """Merge a card's two renders into one SVG that switches theme itself, so it can sit inside a
+    plain <a><img> (GitHub breaks <a><picture>). The image follows the page's color-scheme where the
+    browser passes it to SVG images, else the OS setting. Cards with <defs> ids (the hero) can't merge."""
+    head, rest = light.split("<style>", 1)
+    style, l_body = rest.split("</style>", 1)
+    d_body = dark.split("</style>", 1)[1]
+    css = ".th-d{display:none}@media (prefers-color-scheme:dark){.th-l{display:none}.th-d{display:inline}}"
+    return (f"{head}<style>{style}{css}</style>"
+            f'<g class="th-l">{l_body[:-6]}</g><g class="th-d">{d_body[:-6]}</g></svg>')
+
+
 # ---------------------------------------------------------------- main
 def render_all(out, days, today):
     data = json.loads((ROOT / "data" / "profile.json").read_text(encoding="utf-8"))
-    for name, t in THEMES.items():
-        cards = {"research": research_card(t, data["research"]), "now": now_card(t, data["now"]),
-                 "github": github_card(t, days, today), "contact": contact_card(t, data["contact"]),
-                 "toolkit": toolkit_card(t, data["toolkit"])}
-        pub_h = max(pub_layout(t, p)[1] for p in data["publications"]) + 66
-        cards.update({f"pub-{p['id']}": pub_card(t, p, pub_h) for p in data["publications"]})
-        cards.update({f"project-{p['id']}": project_card(t, p) for p in data["projects"]})
-        for key, doc in cards.items():
-            (out / f"{key}-{name}.svg").write_text(doc, encoding="utf-8")
+    docs = {name: _render_theme(out, data, name, t, days, today) for name, t in THEMES.items()}
+    for key, light in docs["light"].items():
+        (out / f"{key}.svg").write_text(themed(light, docs["dark"][key]), encoding="utf-8")
+
+
+def _render_theme(out, data, name, t, days, today):
+    cards = {"research": research_card(t, data["research"]), "now": now_card(t, data["now"]),
+             "github": github_card(t, days, today), "contact": contact_card(t, data["contact"]),
+             "toolkit": toolkit_card(t, data["toolkit"])}
+    pub_h = max(pub_layout(t, p)[1] for p in data["publications"]) + 66
+    cards.update({f"pub-{p['id']}": pub_card(t, p, pub_h) for p in data["publications"]})
+    cards.update({f"project-{p['id']}": project_card(t, p) for p in data["projects"]})
+    for key, doc in cards.items():
+        (out / f"{key}-{name}.svg").write_text(doc, encoding="utf-8")
+    return cards
 
 
 def main(argv):
@@ -606,8 +625,9 @@ def main(argv):
     if "--hero" in argv:
         for name, t in THEMES.items():
             (out / f"hero-{name}.svg").write_text(hero(t), encoding="utf-8")
-            for key, ico, lbl in BUTTONS:
-                (out / f"btn-{key}-{name}.svg").write_text(button(t, ico, lbl), encoding="utf-8")
+        for key, ico, lbl in BUTTONS:
+            (out / f"btn-{key}.svg").write_text(
+                themed(button(THEMES["light"], ico, lbl), button(THEMES["dark"], ico, lbl)), encoding="utf-8")
         return
     today = dt.date.today()
     if "--demo" in argv:
